@@ -1,0 +1,27 @@
+# Posts the monthly recap of the AUR updaters on the 1st of each month.
+name: Monthly recap
+
+on:
+  schedule:
+    - cron: "7 0 1 * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  discussions: write
+  actions: read
+  contents: read
+
+concurrency:
+  group: aur-recap
+  cancel-in-progress: false
+
+jobs:
+  recap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Recap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/recap.sh
