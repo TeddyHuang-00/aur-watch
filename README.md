@@ -25,4 +25,15 @@ One open issue per repo per label; state lives in the issues, nothing else is
 stored. Issues here notify by email and the mobile app like any GitHub
 issue — watch this repo to receive them.
 
-To test locally: `scripts/watch.sh` (needs `gh` authenticated).
+## Monthly recap
+
+`.github/workflows/recap.yml` runs on the 1st of each month (00:07 UTC) and
+posts a table of the past month's runs per repo — totals, successes,
+failures, and the latest published version — as a discussion, falling back
+to an issue labeled `recap` when discussions are unavailable.
+
+This repo is public. Nothing in it carries a token: the workflows only ever
+use `GITHUB_TOKEN`, which is scoped to a single run and never printed.
+
+To test locally: `scripts/watch.sh` or `scripts/recap.sh` (needs `gh`
+authenticated).
