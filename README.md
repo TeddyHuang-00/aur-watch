@@ -1,7 +1,8 @@
 # Watches the AUR updater repos and files an issue here when a run fails or
 # a schedule goes quiet.
 
-Watched repos (all keep an AUR package in step with upstream releases):
+Watched repos (all keep an AUR package in step with upstream releases; they
+are public, so standard GitHub-hosted runners there are free and unmetered):
 
 | Repo | Package(s) | Schedule (UTC) | Max gap |
 |---|---|---|---|

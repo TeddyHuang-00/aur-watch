@@ -15,6 +15,10 @@
 # One open issue per repo per label (failure, stalled): the run id is
 # recorded in the body so the same failure is not re-reported.
 #
+# The AUR repos are public, so their Actions history is world-readable; the
+# watcher itself stays private and never echoes run details beyond what the
+# public runs already show.
+#
 # Needs gh (authenticated; GH_TOKEN in Actions) and jq.
 set -euo pipefail
 
