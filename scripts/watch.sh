@@ -22,12 +22,14 @@
 # Needs gh (authenticated; GH_TOKEN in Actions) and jq.
 set -euo pipefail
 
-# repo:max-hours-between-runs
+# repo:max-hours-between-runs. The watcher runs once a day, so a gap can be
+# at most ~24h plus GitHub's schedule jitter before the check itself notices;
+# the margins below are one schedule period plus slack.
 REPOS=(
-	"rex-aur:26"
-	"koharu-aur:14"
-	"jjui-aur:26"
-	"freetoken-desktop-aur:26"
+	"rex-aur:30"
+	"koharu-aur:18"
+	"jjui-aur:30"
+	"freetoken-desktop-aur:30"
 )
 OWNER=TeddyHuang-00
 REPO="$OWNER/aur-watch"
