@@ -1,0 +1,27 @@
+# Watches the AUR updater repos every two hours and files an issue on
+# failure or a stalled schedule. See scripts/watch.sh and README.md.
+name: Watch AUR updaters
+
+on:
+  schedule:
+    - cron: "11 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  actions: read
+  contents: read
+
+concurrency:
+  group: aur-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Watch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/watch.sh
